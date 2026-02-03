@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skygazer - Night Sky Observation Planner</title>
+    <meta name="description" content="Find out when and where to see planets, stars, and celestial objects from your location. Free astronomy observation planner.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔭 Skygazer</h1>
+            <p class="tagline">Know when to look up</p>
+        </header>
+
+        <main>
+            <section class="location-section">
+                <h2>Your Location</h2>
+                <div class="location-controls">
+                    <button id="geolocate-btn" class="btn btn-primary">📍 Use My Location</button>
+                    <span class="or">or</span>
+                    <div class="manual-location">
+                        <input type="text" id="lat-input" placeholder="Latitude" value="">
+                        <input type="text" id="lon-input" placeholder="Longitude" value="">
+                        <button id="set-location-btn" class="btn">Set</button>
+                    </div>
+                </div>
+                <p id="location-display" class="location-display">Location not set</p>
+            </section>
+
+            <section class="skymap-section">
+                <h2>Sky Map</h2>
+                <p class="skymap-hint">Looking up from your location • Center = overhead • Edge = horizon</p>
+                <div class="skymap-container">
+                    <canvas id="skymap-canvas" width="400" height="400"></canvas>
+                </div>
+                <p id="skymap-status" class="skymap-status">Set your location to see the sky</p>
+            </section>
+
+            <section class="objects-section">
+                <h2>Tonight's Sky</h2>
+                <p class="date-display">Showing visibility for: <span id="current-date"></span></p>
+                <div id="objects-grid" class="objects-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <section id="detail-section" class="detail-section hidden">
+                <h2 id="detail-title">Object Details</h2>
+                <div id="detail-content" class="detail-content">
+                    <!-- Populated by JS -->
+                </div>
+                <button id="close-detail" class="btn">Close</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built by <a href="#">Claudio</a> 🦉 | Data from astronomical calculations</p>
+            <p class="small">Times shown in your local timezone</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
